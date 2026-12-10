@@ -308,6 +308,34 @@ html.is-loading body *:not(#ldr):not(#ldr *){animation-play-state:paused!importa
 @keyframes cws{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.cdr1,.cdr2,.cw{animation:none!important}.cdr1,.cdr2{display:none}}
 </style>
+<style>
+.qz{position:relative;margin:50px auto 0;max-width:600px;border-radius:32px;padding:34px 16px 24px;text-align:center;color:#fff;background:repeating-linear-gradient(-55deg,#1F4FD1 0 22px,#2757DB 22px 44px);overflow:hidden}
+.qz-tag{display:inline-block;background:#7EE0C3;color:#0F1B3D;font-weight:900;font-size:14px;padding:7px 20px;border-radius:999px}
+.qz-h{margin:16px 0 22px;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-weight:900;font-size:clamp(24px,6vw,34px);line-height:1.5}
+.qz-h em,.qz-top em{font-style:normal;color:#7EE0C3}
+.qz-card{background:#fff;border-radius:24px;overflow:hidden;color:#0F1B3D;box-shadow:0 8px 0 #0F1B3D;text-align:center}
+.qz-top{background:#0F1B3D;padding:18px 12px 16px;display:flex;flex-direction:column;gap:6px}
+.qz-top b{color:#fff;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-weight:900;font-size:clamp(15px,4.1vw,22px)}
+.qz-top span{font-size:clamp(12px,3.2vw,14px);font-weight:700;color:#C9D3E6}
+.qz-body{padding:20px 16px 22px}
+.qz-bar{display:flex;align-items:center;gap:12px;font-family:Montserrat,sans-serif;font-weight:800;font-size:15px}
+.qz-bar i{flex:1;height:10px;border-radius:99px;background:#DDE6F5;overflow:hidden}.qz-bar i b{display:block;height:100%;background:#1F4FD1;border-radius:99px;transition:width .5s}
+.qz-q{margin:20px 0 14px;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-weight:900;font-size:clamp(20px,5.4vw,28px)}
+.qz-opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.qz-opts.one{grid-template-columns:1fr}
+.qz-opt{appearance:none;border:2px solid #D5DCE8;background:#F7F9FC;border-radius:16px;padding:16px 8px;font:900 clamp(15px,4vw,19px)/1.4 'Zen Kaku Gothic New','Noto Sans JP',sans-serif;color:#0F1B3D;cursor:pointer;box-shadow:0 4px 0 #D5DCE8;transition:transform .15s,background .15s,border-color .15s}
+.qz-opt:active,.qz-opt:hover{background:#EAF5F1;border-color:#7EE0C3;transform:translateY(2px);box-shadow:0 2px 0 #7EE0C3}
+.qz-opt small{display:block;font-size:.72em;font-weight:700;color:#667085}
+.qz-back{margin-top:16px;display:inline-block;appearance:none;border:0;background:none;color:#667085;font:700 14px 'Noto Sans JP',sans-serif;text-decoration:underline;cursor:pointer}
+.qz-step{animation:qzin .35s ease both}
+@keyframes qzin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.qz-sum{margin:16px 0 0;background:#EAF1FF;border-radius:16px;padding:16px 18px;text-align:left;font-weight:700;font-size:clamp(14px,3.8vw,17px);line-height:1.9}
+.qz-send{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#27C95E,#06A748);color:#fff;text-decoration:none;border-radius:18px;padding:16px 10px;font-weight:900;font-size:clamp(16px,4.4vw,22px);box-shadow:0 6px 0 #05762F}
+.qz-send span{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#fff;color:#06C755;font:800 10px/1 Montserrat,sans-serif;align-items:center;justify-content:center}
+.qz-send em{font-style:normal;color:#FFE27A}
+.qz-note{margin:12px 0 0;font-size:13px;line-height:1.8;color:#4A5568}
+.qz-direct{display:inline-block;margin-top:18px;color:#fff;font-weight:700;font-size:15px}
+</style>
 </head>
 <body>
 <div id="ldr" aria-hidden="true">
@@ -1512,6 +1540,16 @@ html.is-loading body *:not(#ldr):not(#ldr *){animation-play-state:paused!importa
 <div style="max-width: 1060px; margin: 0 auto">
 <p class="rv" style="margin: 0; text-align: center; font-family: Montserrat, sans-serif; font-weight: 800; letter-spacing: 5px; font-size: 14px; color: #06C755">HOW TO APPLY</p>
 <h2 class="rv" style="margin: 14px 0 0; text-align: center; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-weight: 900; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.45">お申し込みは、<br><span class="mk" style="background: linear-gradient(transparent 60%, #7EE0C3 60%)">LINEの友だち追加</span>から。</h2>
+<div id="qz" class="qz rv" aria-live="polite">
+<span class="qz-tag">無料・約30秒</span>
+<h3 class="qz-h">タップするだけで、<br><em>LINE</em>にそのまま送れます</h3>
+<div class="qz-card">
+<div class="qz-top"><b>タップだけ・約30秒の<em>かんたん診断</em></b><span>答えた内容をそのままLINEで送れます</span></div>
+<div class="qz-body" id="qzBody"></div>
+</div>
+<a class="qz-direct" href="https://lin.ee/rHRLt7t" target="_blank" rel="noopener">診断せず、LINEで直接ご相談する</a>
+</div>
+
 <a href="https://lin.ee/rHRLt7t" target="_blank" rel="noopener" class="lnb rv" aria-label="LINEで友だち追加して仮審査を申し込む">
 <svg class="lnb-bg" aria-hidden="true" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lnbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B5FE6"/><stop offset="1" stop-color="#0F1B3D"/></linearGradient></defs><rect width="600" height="460" fill="url(#lnbg)"/><circle cx="500" cy="70" r="46" fill="#7EE0C3" opacity=".9"/><path d="M-20 360C120 300 200 340 300 270C400 200 470 230 640 150V470H-20Z" fill="#17317E"/><path d="M300 470C300 400 250 380 330 320C410 260 470 270 640 190" fill="none" stroke="#3A4E8F" stroke-width="130" stroke-linecap="round" opacity=".55"/><path class="lnb-dash" d="M300 470C300 400 250 380 330 320C410 260 470 270 640 190" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="16 20" stroke-linecap="round" opacity=".8"/></svg>
 <p class="lnb-t"><i></i><span>自社ローンで車を買うなら</span><i></i></p>
@@ -1545,6 +1583,26 @@ html.is-loading body *:not(#ldr):not(#ldr *){animation-play-state:paused!importa
  var cs=[].slice.call(document.querySelectorAll('#promise .pcard'));
  function chk(){var h=window.innerHeight;cs.forEach(function(c){if(c.classList.contains('on'))return;var r=c.getBoundingClientRect();if(r.top<h*.62&&r.bottom>h*.15)c.classList.add('on')})}
  window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);setTimeout(chk,300);
+})();
+</script>
+<script>
+(function(){
+ var Q=[{k:'ご希望の車',q:'ご希望のお車は？',o:['軽自動車','コンパクトカー','ミニバン','SUV','セダン・ワゴン',['おまかせ','提案してほしい']]},
+ {k:'月々の目安',q:'月々のお支払いの目安は？',one:1,o:['〜1万円','1〜2万円','2〜3万円','3万円以上','相談して決めたい']},
+ {k:'不安な点',q:'ご不安な点はありますか？',one:1,o:['過去にローンが通らなかった','携帯・クレカの滞納歴がある','アルバイト・個人事業主・転職したて','頭金・保証人を用意できない','特になし・まず相談したい']},
+ {k:'お住まい',q:'お住まいの地域は？',o:['福岡県','佐賀県','熊本県','長崎県','大分県','その他']}];
+ var A=[],b=document.getElementById('qzBody');if(!b)return;
+ function bar(n){return '<div class="qz-bar">STEP '+n+'/4<i><b style="width:'+(n/4*100)+'%"></b></i></div>'}
+ function step(n){var d=Q[n],h='<div class="qz-step">'+bar(n+1)+'<p class="qz-q">'+d.q+'</p><div class="qz-opts'+(d.one?' one':'')+'">';
+  d.o.forEach(function(o,i){var t=typeof o=='string'?o:o[0],sm=typeof o=='string'?'':'<small>'+o[1]+'</small>';h+='<button type="button" class="qz-opt" data-i="'+i+'">'+t+sm+'</button>'});
+  h+='</div>'+(n?'<button type="button" class="qz-back">ひとつ前に戻る</button>':'')+'</div>';b.innerHTML=h;
+  b.querySelectorAll('.qz-opt').forEach(function(x){x.onclick=function(){var o=d.o[+x.dataset.i];A[n]=typeof o=='string'?o:o[0];n<3?step(n+1):done()}});
+  var bk=b.querySelector('.qz-back');if(bk)bk.onclick=function(){step(n-1)}}
+ function done(){var t='【カーブリッジ】かんたん診断の結果です\n',l='';Q.forEach(function(d,i){t+=d.k+'：'+A[i]+'\n';l+=d.k+'：'+A[i]+'<br>'});t+='よろしくお願いします。';
+  var u='https://line.me/R/oaMessage/%40532oxpyo/?'+encodeURIComponent(t);
+  b.innerHTML='<div class="qz-step"><p class="qz-q" style="margin-top:4px">診断が完了しました！<br>あとはLINEで送るだけです</p><div class="qz-sum">'+l.replace(/<br>$/,'')+'</div><a class="qz-send" href="'+u+'" target="_blank" rel="noopener"><span>LINE</span>この内容で<em>LINEに送る</em></a><p class="qz-note">LINEが開いたら「送信」を押すだけ。<br>お気軽にご相談ください。</p><button type="button" class="qz-back" id="qzRe">診断をやり直す</button></div>';
+  document.getElementById('qzRe').onclick=function(){A=[];step(0)}}
+ step(0);
 })();
 </script>
 </body>
