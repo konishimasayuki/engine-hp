@@ -1156,7 +1156,7 @@ html.is-loading body *:not(#ldr):not(#ldr *){animation-play-state:paused!importa
 </figure>
 
 </div>
-<section id="about" style="padding: 50px 6% 130px; background: #FFFFFF; text-align: center">
+<section id="about" style="padding: 50px 6% 70px; background: #FFFFFF; text-align: center">
 <h2 class="rv" style="margin: 0 auto; max-width: 1040px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-weight: 900; font-size: clamp(32px, 4.6vw, 64px); line-height: 1.5">クルマのローンで<br class="sp">最も大事なこと、<br>それは、とにかく<br class="sp"><span class="mk" style="background: linear-gradient(transparent 60%, #7EE0C3 60%)">「今」を見てもらうこと</span>です！</h2>
 <div style="margin: 80px auto 0; max-width: 760px; display: flex; flex-direction: column; gap: 30px; font-size: 21px; line-height: 1.9; font-weight: 700">
 <p class="rv" style="margin: 0">銀行や信販会社のローンは、<br>まず「過去」を見ます。</p>
@@ -1176,6 +1176,17 @@ html.is-loading body *:not(#ldr):not(#ldr *){animation-play-state:paused!importa
 <p class="pop" style="margin: 0; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-weight: 900; font-size: clamp(56px, 6.4vw, 84px)">相談を！</p>
 <p class="pop" style="margin: 0; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-weight: 900; font-size: clamp(44px, 7vw, 100px); line-height: 1.25">あきらめるのは<br>まだ早い！</p>
 <p class="rv" style="margin: 20px 0 0; font-size: 22px; font-weight: 900">それが、自社ローンでいちばん大事なポイントです。</p>
+</div>
+</section>
+<section id="qz2sec" style="padding: 0 6% 110px; background: #FFFFFF">
+<div id="qz2" class="qz rv" style="margin-top:0" aria-live="polite">
+<span class="qz-tag">無料・約30秒</span>
+<h3 class="qz-h">まずは30秒、<br><em>かんたん診断</em>から</h3>
+<div class="qz-card">
+<div class="qz-top"><b>タップだけ・約30秒の<em>かんたん診断</em></b><span>答えた内容をそのままLINEで送れます</span></div>
+<div class="qz-body" id="qzBody2"></div>
+</div>
+<a class="qz-direct" href="https://lin.ee/rHRLt7t" target="_blank" rel="noopener">診断せず、LINEで直接ご相談する</a>
 </div>
 </section>
 <section id="promise" style="position: relative; overflow: hidden; padding-top: 100px; background: linear-gradient(180deg, #CFE0FF 0, #DDEBFF 420px, #E2F7EE 760px, #D4F4E8 100%)">
@@ -1591,7 +1602,7 @@ html.is-loading body *:not(#ldr):not(#ldr *){animation-play-state:paused!importa
  {k:'月々の目安',q:'月々のお支払いの目安は？',one:1,o:['〜1万円','1〜2万円','2〜3万円','3万円以上','相談して決めたい']},
  {k:'不安な点',q:'ご不安な点はありますか？',one:1,o:['過去にローンが通らなかった','携帯・クレカの滞納歴がある','アルバイト・個人事業主・転職したて','頭金・保証人を用意できない','特になし・まず相談したい']},
  {k:'お住まい',q:'お住まいの地域は？',o:['福岡県','佐賀県','熊本県','長崎県','大分県','その他']}];
- var A=[],b=document.getElementById('qzBody');if(!b)return;
+ function init(id){var A=[],b=document.getElementById(id);if(!b)return;
  function bar(n){return '<div class="qz-bar">STEP '+n+'/4<i><b style="width:'+(n/4*100)+'%"></b></i></div>'}
  function step(n){var d=Q[n],h='<div class="qz-step">'+bar(n+1)+'<p class="qz-q">'+d.q+'</p><div class="qz-opts'+(d.one?' one':'')+'">';
   d.o.forEach(function(o,i){var t=typeof o=='string'?o:o[0],sm=typeof o=='string'?'':'<small>'+o[1]+'</small>';h+='<button type="button" class="qz-opt" data-i="'+i+'">'+t+sm+'</button>'});
@@ -1600,9 +1611,10 @@ html.is-loading body *:not(#ldr):not(#ldr *){animation-play-state:paused!importa
   var bk=b.querySelector('.qz-back');if(bk)bk.onclick=function(){step(n-1)}}
  function done(){var t='【カーブリッジ】かんたん診断の結果です\n',l='';Q.forEach(function(d,i){t+=d.k+'：'+A[i]+'\n';l+=d.k+'：'+A[i]+'<br>'});t+='よろしくお願いします。';
   var u='https://line.me/R/oaMessage/%40532oxpyo/?'+encodeURIComponent(t);
-  b.innerHTML='<div class="qz-step"><p class="qz-q" style="margin-top:4px">診断が完了しました！<br>あとはLINEで送るだけです</p><div class="qz-sum">'+l.replace(/<br>$/,'')+'</div><a class="qz-send" href="'+u+'" target="_blank" rel="noopener"><span>LINE</span>この内容で<em>LINEに送る</em></a><p class="qz-note">LINEが開いたら「送信」を押すだけ。<br>お気軽にご相談ください。</p><button type="button" class="qz-back" id="qzRe">診断をやり直す</button></div>';
-  document.getElementById('qzRe').onclick=function(){A=[];step(0)}}
- step(0);
+  b.innerHTML='<div class="qz-step"><p class="qz-q" style="margin-top:4px">診断が完了しました！<br>あとはLINEで送るだけです</p><div class="qz-sum">'+l.replace(/<br>$/,'')+'</div><a class="qz-send" href="'+u+'" target="_blank" rel="noopener"><span>LINE</span>この内容で<em>LINEに送る</em></a><p class="qz-note">LINEが開いたら「送信」を押すだけ。<br>お気軽にご相談ください。</p><button type="button" class="qz-back qz-re">診断をやり直す</button></div>';
+  b.querySelector('.qz-re').onclick=function(){A=[];step(0)}}
+ step(0)}
+ init('qzBody');init('qzBody2');
 })();
 </script>
 </body>
