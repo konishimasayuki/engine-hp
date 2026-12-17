@@ -1550,5 +1550,8 @@ html.is-loading body *:not(#ldr):not(#ldr *){animation-play-state:paused!importa
  init('qzBody');init('qzBody2');
 })();
 </script>
+<script>
+(function(){var d=document.querySelector('.dock');if(!d)return;d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open')})})})();
+</script>
 </body>
 </html>
